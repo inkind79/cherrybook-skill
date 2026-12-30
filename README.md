@@ -4,6 +4,12 @@ Official open-standard AI agent skill (`agentskills.io` / `SKILL.md`) for shoppi
 
 ## Install
 
+### Claude
+Install from the [Claude Connector Directory](https://claude.ai/directory/cherrybook-coffee), or add `https://mcp.cherrybookcoffee.com/mcp` directly as a custom remote MCP connector.
+
+### Google Gemini
+Add `https://mcp.cherrybookcoffee.com/mcp` as a custom app in Gemini Connected Apps (step-by-step guide at [cherrybookcoffee.com/ai](https://cherrybookcoffee.com/ai)).
+
 ### Hermes Agent (Nous Research)
 ```bash
 hermes skills install skills-sh/inkind79/cherrybook-skill/cherrybook-coffee
@@ -24,7 +30,7 @@ mcp_servers:
 npx skills add inkind79/cherrybook-skill
 ```
 
-### Direct Remote MCP (Claude, ChatGPT, Cursor, Windsurf, VS Code)
+### Direct Remote MCP (ChatGPT, Cursor, Windsurf, VS Code)
 ```json
 {
   "mcpServers": {
@@ -37,10 +43,11 @@ npx skills add inkind79/cherrybook-skill
 
 ## What It Connects To
 
-- **Live MCP Server:** `https://mcp.cherrybookcoffee.com/mcp` (8 read-only tools: `find_coffees`, `get_coffee`, `find_similar_coffees`, `find_free_shipping_pair`, `find_gear`, `get_brew_recipe`, `build_cart_link`, `get_shop_info`)
+- **Live Remote MCP Server:** `https://mcp.cherrybookcoffee.com/mcp` (8 read-only tools: `find_coffees` with `arrived_within_days`, `get_coffee`, `find_similar_coffees`, `find_free_shipping_pair`, `find_gear`, `get_brew_recipe`, `build_cart_link`, `get_shop_info`)
+- **Browser-Only WebMCP Tools:** `cherrybook_get_product`, `cherrybook_add_to_cart`, `cherrybook_get_cart` when browsing `cherrybookcoffee.com` directly
 - **Official MCP Registry:** `com.cherrybookcoffee/shop`
 - **ClawHub:** `cherrybook-coffee`
-- **UCP Discovery Profile:** `https://cherrybookcoffee.com/.well-known/ucp`
+- **UCP Discovery Profile (eligible returnable gear):** `https://cherrybookcoffee.com/.well-known/ucp`
 - **Live JSON Catalog:** `https://cherrybookcoffee.com/catalog.json`
 - **Setup Hub:** `https://cherrybookcoffee.com/ai`
 
